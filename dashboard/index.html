@@ -1588,6 +1588,12 @@
       resetTimelineToEnd();
       render();
     });
+    document.getElementById("quickAnnualBtn")?.addEventListener("click", () => {
+      els.viewMode.value = els.viewMode.value === "annual" ? "quarterly" : "annual";
+      document.getElementById("quickAnnualBtn").textContent = els.viewMode.value === "annual" ? "📊 返回各季走勢" : "📅 歷年年營收";
+      resetPlayback(false);
+      render();
+    });
     els.viewMode.addEventListener("change", () => {
       setPlaying(false);
       setupFilters(false);
